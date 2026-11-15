@@ -67,21 +67,57 @@
         }
       }
     </style>
-    <script type="module" crossorigin src="/tmn-qlnb/assets/index-QBfwD1oP.js"></script>
-    <link rel="stylesheet" crossorigin href="/tmn-qlnb/assets/index-BEDAWYaJ.css">
+    <script type="module" crossorigin src="/tmn-qlnb/assets/index-Pubw3KVZ.js"></script>
+    <link rel="stylesheet" crossorigin href="/tmn-qlnb/assets/index-CpZdXDw3.css">
   <link rel="manifest" href="/tmn-qlnb/manifest.webmanifest"></head>
   <body>
     <!-- Màn chờ khởi động: hiện ngay khi có HTML (che trang trắng lúc tải JS và khôi phục phiên đăng nhập); App gỡ đi
     khi đã biết trạng thái đăng nhập (src/app/boot.ts). Logo = public/icon.svg viết thẳng để không phải tải thêm. -->
     <div id="boot" role="progressbar" aria-label="Đang tải ứng dụng">
       <svg viewBox="0 0 512 512" aria-hidden="true">
-        <rect width="512" height="512" rx="96" fill="#1d4ed8" />
-        <g fill="none" stroke="#fff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="104,190 146,322 190,222 234,322 276,190" />
+        <defs>
+          <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1E40AF" />
+            <stop offset="100%" stop-color="#172554" />
+          </linearGradient>
+          <linearGradient id="pillarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="100%" stop-color="#DBEAFE" />
+          </linearGradient>
+          <linearGradient id="topBowlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" />
+            <stop offset="100%" stop-color="#0284C7" />
+          </linearGradient>
+          <linearGradient id="bottomBowlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#34D399" />
+            <stop offset="100%" stop-color="#059669" />
+          </linearGradient>
+          <linearGradient id="beaconDotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FDE047" />
+            <stop offset="100%" stop-color="#F59E0B" />
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
+        <path
+          d="M 106 106 A 54 54 0 0 1 194 106"
+          fill="none"
+          stroke="#FBBF24"
+          stroke-width="9"
+          stroke-linecap="round"
+          stroke-opacity="0.75"
+        />
+        <g fill="none" stroke-width="46" stroke-linecap="round" stroke-linejoin="round">
           <path
-            d="M402 212C392 196 374 190 356 190C330 190 312 204 312 224C312 246 332 252 358 258C386 264 406 272 406 294C406 314 386 324 360 324C338 324 318 316 308 298"
+            d="M 150 184 L 284 184 C 330 184 360 205 360 232 C 360 259 330 280 284 280 L 150 280"
+            stroke="url(#topBowlGrad)"
+          />
+          <path
+            d="M 150 280 L 304 280 C 354 280 386 303 386 334 C 386 365 354 388 304 388 L 150 388"
+            stroke="url(#bottomBowlGrad)"
           />
         </g>
+        <rect x="126" y="160" width="48" height="252" rx="24" fill="url(#pillarGrad)" />
+        <circle cx="150" cy="126" r="20" fill="url(#beaconDotGrad)" />
       </svg>
       <div class="boot-track"><div class="boot-bar"></div></div>
     </div>

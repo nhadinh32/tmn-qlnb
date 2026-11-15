@@ -1,11 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Icon tạm của app (D13): chữ "WS" như logo sidebar, nền primary-600. Chữ vẽ bằng nét (không phụ thuộc font).
-       Sửa file này rồi chạy `npm run icons` để sinh lại các PNG trong public/. -->
-  <rect width="512" height="512" rx="96" fill="#1d4ed8" />
-  <g fill="none" stroke="#fff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round">
-    <polyline points="104,190 146,322 190,222 234,322 276,190" />
-    <path
-      d="M402 212C392 196 374 190 356 190C330 190 312 204 312 224C312 246 332 252 358 258C386 264 406 272 406 294C406 314 386 324 360 324C338 324 318 316 308 298"
-    />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Nền xanh đậm hiện đại -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E40AF" />
+      <stop offset="100%" stop-color="#172554" />
+    </linearGradient>
+
+    <!-- Gradient cho nét trụ ngọn hải đăng (Lighthouse Pillar) -->
+    <linearGradient id="pillarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#DBEAFE" />
+    </linearGradient>
+
+    <!-- Gradient cho bầu trên (Docs) -->
+    <linearGradient id="topBowlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+
+    <!-- Gradient cho bầu dưới (Sheets & Tài chính) -->
+    <linearGradient id="bottomBowlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+
+    <!-- Đỉnh đèn Beacon -->
+    <linearGradient id="beaconDotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Nền bo góc chuẩn App Icon -->
+  <rect x="0" y="0" width="512" height="512" rx="112" ry="112" fill="url(#bgGrad)" />
+
+  <!-- 1 vòng sóng tín hiệu duy nhất cực gọn ở đỉnh -->
+  <path d="M 106 106 A 54 54 0 0 1 194 106" fill="none" stroke="#FBBF24" stroke-width="9" stroke-linecap="round" stroke-opacity="0.75" />
+
+  <!-- Nét cong bầu trên chữ B (Docs - Xanh dương) -->
+  <path d="M 150 184 L 284 184 C 330 184 360 205 360 232 C 360 259 330 280 284 280 L 150 280" fill="none" stroke="url(#topBowlGrad)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Nét cong bầu dưới chữ B (Sheets & Tài chính - Xanh ngọc) -->
+  <path d="M 150 280 L 304 280 C 354 280 386 303 386 334 C 386 365 354 388 304 388 L 150 388" fill="none" stroke="url(#bottomBowlGrad)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Trục dọc chữ B (Thân ngọn hải đăng) -->
+  <rect x="126" y="160" width="48" height="252" rx="24" fill="url(#pillarGrad)" />
+
+  <!-- Đỉnh đèn Beacon (1 chấm tròn phát sáng cô đọng trên đỉnh trục) -->
+  <circle cx="150" cy="126" r="20" fill="url(#beaconDotGrad)" />
 </svg>
