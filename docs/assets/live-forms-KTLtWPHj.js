@@ -1,0 +1,1 @@
+const t=new Map,f={add(e,s,r){const o={windowId:e,moduleId:s,form:r};return t.set(e,o),()=>{t.get(e)===o&&t.delete(e)}},get:e=>t.get(e),find:(e,s)=>[...t.values()].find(r=>r.moduleId===e&&r.form.recordId===s)};export{f as l};
