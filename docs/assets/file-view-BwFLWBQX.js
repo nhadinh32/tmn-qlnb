@@ -1,1 +1,0 @@
-import{a5 as r,a6 as s,a7 as f,a8 as n,a9 as c}from"./index-ZL_70XHd.js";async function l(e,o,a){r(e);const i=s(o);i&&f.open(i.module.id,i.view,{record:n(e,o),table:e,path:o,field:a})||await c(e,o)}export{l as o};
