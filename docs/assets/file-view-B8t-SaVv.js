@@ -1,0 +1,1 @@
+import{a4 as r,a5 as s,a6 as f,a7 as n,a8 as c}from"./index-CgInGjFh.js";async function l(e,o,a){r(e);const i=s(o);i&&f.open(i.module.id,i.view,{record:n(e,o),table:e,path:o,field:a})||await c(e,o)}export{l as o};
