@@ -1,1 +1,0 @@
-let t=null;const s=l=>void(t=l),o=()=>(t==null?void 0:t())??null,n=["sale-contract"];let e=null;const a=l=>void(e=l),c=()=>n.filter(l=>e==null||e.includes(l));export{n as A,o as a,c as b,s as c,a as s};
