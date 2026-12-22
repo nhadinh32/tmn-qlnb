@@ -1,0 +1,1 @@
+const o=[{id:"wrong",label:"Sai"},{id:"ignored",label:"Không làm theo"},{id:"slow",label:"Chậm"},{id:"costly",label:"Tốn hạn mức"},{id:"other",label:"Khác"}],n=l=>{var a;return((a=o.find(e=>e.id===l))==null?void 0:a.label)??l},s=500;export{o as F,s as a,n as f};
