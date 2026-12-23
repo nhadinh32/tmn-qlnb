@@ -1,1 +1,0 @@
-import{an as o}from"./index-CEX8XHB3.js";const t=(r,n)=>`${r}:recent:${n||"-"}`;function p(r,n){const a=o(t(r,n));return Array.isArray(a)?a.flatMap(e=>e&&typeof e.key=="string"&&typeof e.name=="string"&&typeof e.openedAt=="number"?[{key:e.key,name:e.name,where:e.where==="cloud"?"cloud":"local",place:String(e.place??""),openedAt:e.openedAt}]:[]):[]}export{p as a,t as r};
