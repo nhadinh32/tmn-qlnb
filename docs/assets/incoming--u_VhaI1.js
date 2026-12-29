@@ -1,1 +1,0 @@
-const t=new Map;let o=0;function s(e,n,i){const c=`sheets-${++o}`;return t.set(c,{file:new File([n.slice()],e),sheet:i}),c}function l(e){const n=t.get(e)??null;return t.delete(e),n}export{s as keepIncoming,l as takeIncoming};

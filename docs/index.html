@@ -1,126 +1,84 @@
 <!doctype html>
+<!-- Đặt ở địa chỉ cũ (GitHub Pages, repo tmn-qlnb): đưa người dùng sang địa chỉ mới, giữ nguyên link tới hồ sơ. Nguồn và
+     hướng dẫn: NDA_Beacon, scripts/phat-hanh/dia-chi-cu/ và docs/phat-hanh.md. -->
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#273447" />
-    <link rel="icon" href="/tmn-qlnb/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="/tmn-qlnb/icon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/tmn-qlnb/apple-touch-icon-180x180.png" />
-    <title>Không gian làm việc</title>
-    <!-- Style của màn chờ khởi động (#boot) viết thẳng ở đây: không phụ thuộc CSS / JS của app đang tải. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Ứng dụng đã chuyển địa chỉ</title>
     <style>
-      #boot {
-        position: fixed;
-        inset: 0;
-        z-index: 2147483647;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 16px;
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
         background: #f1f5f9;
-        font-family:
-          system-ui,
-          -apple-system,
+        color: #1e293b;
+        font:
+          16px/1.6 system-ui,
           "Segoe UI",
-          Roboto,
           sans-serif;
-        transition: opacity 0.2s;
       }
-      #boot.boot-hide {
-        opacity: 0;
-        pointer-events: none;
+      main {
+        max-width: 30rem;
+        padding: 1.5rem;
       }
-      #boot svg {
-        width: 72px;
-        height: 72px;
+      h1 {
+        margin: 0 0 0.5rem;
+        font-size: 1.35rem;
       }
-      #boot .boot-track {
-        position: relative;
-        width: 200px;
-        height: 4px;
-        overflow: hidden;
-        border-radius: 9999px;
-        background: #e2e8f0;
-      }
-      #boot .boot-bar {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        width: 35%;
-        border-radius: 9999px;
-        background: #1d4ed8;
-        animation: boot-slide 1.2s ease-in-out infinite alternate;
-      }
-      @keyframes boot-slide {
-        to {
-          left: 65%;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        #boot .boot-bar {
-          width: 100%;
-          opacity: 0.5;
-          animation: none;
-        }
+      #go {
+        display: inline-block;
+        margin: 0.5rem 0;
+        padding: 0.6rem 1.1rem;
+        border-radius: 0.5rem;
+        background: #273447;
+        color: #fff;
+        text-decoration: none;
       }
     </style>
-    <script type="module" crossorigin src="/tmn-qlnb/assets/index-C3cPHFLV.js"></script>
-    <link rel="stylesheet" crossorigin href="/tmn-qlnb/assets/index-RnPC7lWw.css">
-  <link rel="manifest" href="/tmn-qlnb/manifest.webmanifest"></head>
+  </head>
   <body>
-    <!-- Màn chờ khởi động: hiện ngay khi có HTML (che trang trắng lúc tải JS và khôi phục phiên đăng nhập); App gỡ đi
-    khi đã biết trạng thái đăng nhập (src/app/boot.ts). Logo = public/icon.svg viết thẳng để không phải tải thêm. -->
-    <div id="boot" role="progressbar" aria-label="Đang tải ứng dụng">
-      <svg viewBox="0 0 512 512" aria-hidden="true">
-        <defs>
-          <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#2E3C52" />
-            <stop offset="100%" stop-color="#202B3C" />
-          </linearGradient>
-          <linearGradient id="pillarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#FFFFFF" />
-            <stop offset="100%" stop-color="#EFF6FF" />
-          </linearGradient>
-          <linearGradient id="topBowlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38BDF8" />
-            <stop offset="100%" stop-color="#0284C7" />
-          </linearGradient>
-          <linearGradient id="bottomBowlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#34D399" />
-            <stop offset="100%" stop-color="#059669" />
-          </linearGradient>
-          <linearGradient id="beaconDotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#FDE047" />
-            <stop offset="100%" stop-color="#F59E0B" />
-          </linearGradient>
-        </defs>
-        <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
-        <path
-          d="M 106 106 A 54 54 0 0 1 194 106"
-          fill="none"
-          stroke="#FBBF24"
-          stroke-width="9"
-          stroke-linecap="round"
-          stroke-opacity="0.9"
-        />
-        <g fill="none" stroke-width="46" stroke-linecap="round" stroke-linejoin="round">
-          <path
-            d="M 150 184 L 284 184 C 330 184 360 205 360 232 C 360 259 330 280 284 280 L 150 280"
-            stroke="url(#topBowlGrad)"
-          />
-          <path
-            d="M 150 280 L 304 280 C 354 280 386 303 386 334 C 386 365 354 388 304 388 L 150 388"
-            stroke="url(#bottomBowlGrad)"
-          />
-        </g>
-        <rect x="126" y="160" width="48" height="252" rx="24" fill="url(#pillarGrad)" />
-        <circle cx="150" cy="126" r="20" fill="url(#beaconDotGrad)" />
-      </svg>
-      <div class="boot-track"><div class="boot-bar"></div></div>
-    </div>
-    <div id="app"></div>
+    <main>
+      <h1>Ứng dụng đã chuyển sang địa chỉ mới</h1>
+      <p>Hợp đồng, phê duyệt và file đính kèm giữ nguyên. Bạn chỉ cần đăng nhập lại 1 lần.</p>
+      <a id="go" href="https://beacon.ndacom.workers.dev/">Mở địa chỉ mới</a>
+      <div id="installed" hidden>
+        <p>Bạn đang mở bản đã cài từ địa chỉ cũ. Làm 3 việc này 1 lần:</p>
+        <ol>
+          <li>Bấm nút trên, đăng nhập.</li>
+          <li>Ở trang mới, bấm biểu tượng cài trên thanh địa chỉ để cài lại.</li>
+          <li>Gỡ bản đang mở này: menu ⋯ ở góc cửa sổ, chọn Gỡ cài đặt.</li>
+        </ol>
+      </div>
+    </main>
+    <script>
+      const link = document.getElementById("go");
+      const next = new URL(link.href);
+      next.search = location.search;
+      next.hash = location.hash;
+      link.href = next.href;
+
+      const modes = ["standalone", "window-controls-overlay", "minimal-ui"];
+      const installed =
+        navigator.standalone === true || modes.some((mode) => matchMedia(`(display-mode: ${mode})`).matches);
+      const here = new URL("./", location.href).href;
+
+      // Gỡ app cũ khỏi trình duyệt để lần sau vào thẳng trang này. Dữ liệu trong trình duyệt (Bảng của tôi…) để nguyên.
+      const forget = async () => {
+        const found = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistrations() : [];
+        await Promise.all(found.filter(({ scope }) => scope === here).map((one) => one.unregister()));
+        const names = "caches" in window ? await caches.keys() : [];
+        await Promise.all(names.filter((name) => name.includes(here)).map((name) => caches.delete(name)));
+      };
+
+      // Bản đã cài thì không tự chuyển: trang mới sẽ mở kèm thanh địa chỉ trong cửa sổ cũ, người dùng không biết phải cài lại.
+      const move = () => {
+        if (installed) document.getElementById("installed").hidden = false;
+        else location.replace(next.href);
+      };
+      forget().then(move, move);
+    </script>
   </body>
 </html>
